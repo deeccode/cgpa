@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CGPA Calculator</title>
+  <link rel="stylesheet" href="index.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<div class="wrapper">
+  <div class="header">
+    <div class="header-eyebrow">Academic Tool</div>
+    <h1>CGPA Calculator</h1>
+    <p>Calculate your cumulative grade point </p>
+  </div>
+
+  <div class="card">
+    <div class="card-inner">
+
+      <!-- ADD COURSE FORM -->
+      <div class="form-section">
+        <span class="form-label">Add  your Courses</span>
+        <div class="input-row">
+          <div class="field-group">
+            <label for="courseName">Course Name</label>
+            <input type="text" id="courseName" placeholder="GST 101" />
+          </div>
+          <div class="field-group">
+            <label for="gradeSelect">Grade</label>
+            <select id="gradeSelect">
+              <option value="A">A — 5.0</option>
+              <option value="B">B — 4.0</option>
+              <option value="C">C — 3.0</option>
+              <option value="D">D — 2.0</option>
+              <option value="E">E — 1.0</option>
+              <option value="F">F — 0.0</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="creditUnit">Credit Units</label>
+            <input type="number" id="creditUnit" min="1" max="6" value="0" />
+          </div>
+          <button class="btn btn-primary" onclick="addCourse()">
+            <span>＋</span> Add
+          </button>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- TABLE -->
+      <div class="table-section">
+        <div class="table-header-row">
+          <span class="table-title">Courses</span>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="course-count" id="courseCount">0 courses</span>
+            <button class="btn btn-ghost" onclick="clearAll()" style="font-size:12px;padding:7px 13px;">Clear All</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Course Name</th>
+                <th>Grade</th>
+                <th>Credit Units</th>
+                <th>Grade Points</th>
+                <th>Remove</th>
+              </tr>
+            </thead>
+            <tbody id="courseTable">
+              <tr id="emptyRow">
+                <td colspan="6">
+                  <div class="empty-state">
+                    <span class="empty-icon">📚</span>
+                    <p>No courses added yet. Start by adding a course above.</p>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- RESULTS -->
+      <div class="results">
+        <div class="result-card">
+          <div class="result-label">Total Credit Units</div>
+          <div class="result-value" id="totalCredits">0</div>
+        </div>
+        <div class="result-card">
+          <div class="result-label">Total Grade Points</div>
+          <div class="result-value" id="totalPoints">0.0</div>
+        </div>
+        <div class="result-card highlight">
+          <div class="result-label">Your CGPA</div>
+          <div class="result-value cgpa-value" id="cgpaValue">—</div>
+          <div class="classification" id="classification"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="index.js"></script>
+</body>
+</html>
